@@ -1,0 +1,89 @@
+{
+  "name": "模板-成绩多分支",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "score": "92",
+    "out_dir": "puppy-flow-demo"
+  },
+  "nodes": [
+    {
+      "id": "s1",
+      "type": "switch",
+      "name": "按分数分级",
+      "x": 60,
+      "y": 140,
+      "config": {
+        "cases": [
+          {
+            "branch": "excellent",
+            "left": "{{score}}",
+            "op": ">=",
+            "right": "90"
+          },
+          {
+            "branch": "pass",
+            "left": "{{score}}",
+            "op": ">=",
+            "right": "60"
+          }
+        ],
+        "default_branch": "fail"
+      }
+    },
+    {
+      "id": "s2",
+      "type": "file_write",
+      "name": "优秀",
+      "x": 340,
+      "y": 40,
+      "config": {
+        "path": "{{out_dir}}/grade.txt",
+        "content": "优秀：{{score}}\n"
+      }
+    },
+    {
+      "id": "s3",
+      "type": "file_write",
+      "name": "及格",
+      "x": 340,
+      "y": 140,
+      "config": {
+        "path": "{{out_dir}}/grade.txt",
+        "content": "及格：{{score}}\n"
+      }
+    },
+    {
+      "id": "s4",
+      "type": "file_write",
+      "name": "不及格",
+      "x": 340,
+      "y": 240,
+      "config": {
+        "path": "{{out_dir}}/grade.txt",
+        "content": "不及格：{{score}}\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "s1",
+      "to": "s2",
+      "branch": "excellent"
+    },
+    {
+      "from": "s1",
+      "to": "s3",
+      "branch": "pass"
+    },
+    {
+      "from": "s1",
+      "to": "s4",
+      "branch": "fail"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "示例-文件变化提醒",
+  "version": 1,
+  "trigger": {
+    "type": "file_watch",
+    "path": "{{watch_path}}",
+    "interval_seconds": 2
+  },
+  "variables": {
+    "watch_path": "watched.txt",
+    "out_dir": "puppy-flow-demo"
+  },
+  "nodes": [
+    {
+      "id": "w1",
+      "type": "log",
+      "name": "变化日志",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "message": "检测到文件变化：{{watch_path}}"
+      }
+    },
+    {
+      "id": "w2",
+      "type": "file_write",
+      "name": "记一笔",
+      "x": 320,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/watch.log",
+        "content": "变化：{{watch_path}}\n",
+        "append": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "w1",
+      "to": "w2"
+    }
+  ]
+}

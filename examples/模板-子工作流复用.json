@@ -1,0 +1,73 @@
+{
+  "name": "模板-子工作流复用",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "out_dir": "puppy-flow-demo",
+    "price": "250"
+  },
+  "nodes": [
+    {
+      "id": "u1",
+      "type": "subworkflow",
+      "name": "调用算折扣",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "workflow": {
+          "name": "子流程-算折扣",
+          "version": 1,
+          "trigger": {
+            "type": "manual",
+            "interval_seconds": 60,
+            "path": ""
+          },
+          "variables": {
+            "price": "100"
+          },
+          "nodes": [
+            {
+              "id": "k1",
+              "type": "expr",
+              "name": "打八折",
+              "x": 60,
+              "y": 80,
+              "config": {
+                "expression": "round(float(price) * 0.8, 2)",
+                "output_var": "discounted"
+              }
+            }
+          ],
+          "edges": []
+        },
+        "inputs": {
+          "price": "{{price}}"
+        },
+        "outputs": {
+          "final_price": "discounted"
+        }
+      }
+    },
+    {
+      "id": "u2",
+      "type": "file_write",
+      "name": "写结果",
+      "x": 340,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/price.txt",
+        "content": "原价 {{price}}，折后 {{final_price}}\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "u1",
+      "to": "u2"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "模板-Webhook记日志",
+  "version": 1,
+  "trigger": {
+    "type": "webhook",
+    "path": "/hook",
+    "port": 8765
+  },
+  "variables": {
+    "out_dir": "puppy-flow-demo"
+  },
+  "nodes": [
+    {
+      "id": "h1",
+      "type": "file_write",
+      "name": "追加日志",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/webhook.log",
+        "content": "收到：{{webhook_text}}\n",
+        "append": true
+      }
+    },
+    {
+      "id": "h2",
+      "type": "log",
+      "name": "完成",
+      "x": 320,
+      "y": 80,
+      "config": {
+        "message": "Webhook 已处理（仅本机 127.0.0.1）"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "h1",
+      "to": "h2"
+    }
+  ]
+}

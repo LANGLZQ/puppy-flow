@@ -1,0 +1,91 @@
+{
+  "name": "模板-合并汇总",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "out_dir": "puppy-flow-demo"
+  },
+  "nodes": [
+    {
+      "id": "m1",
+      "type": "set_var",
+      "name": "分支A",
+      "x": 60,
+      "y": 60,
+      "config": {
+        "var": "a",
+        "value": "苹果"
+      }
+    },
+    {
+      "id": "m2",
+      "type": "set_var",
+      "name": "分支B",
+      "x": 60,
+      "y": 200,
+      "config": {
+        "var": "b",
+        "value": "香蕉"
+      }
+    },
+    {
+      "id": "m3",
+      "type": "merge",
+      "name": "合并",
+      "x": 320,
+      "y": 120,
+      "config": {
+        "vars": [
+          "a",
+          "b"
+        ],
+        "output_var": "basket"
+      }
+    },
+    {
+      "id": "m4",
+      "type": "json",
+      "name": "转JSON",
+      "x": 540,
+      "y": 60,
+      "config": {
+        "mode": "stringify",
+        "input_var": "basket",
+        "output_var": "basket_json"
+      }
+    },
+    {
+      "id": "m5",
+      "type": "file_write",
+      "name": "写汇总",
+      "x": 540,
+      "y": 200,
+      "config": {
+        "path": "{{out_dir}}/basket.json",
+        "content": "{{basket_json}}\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "m1",
+      "to": "m3"
+    },
+    {
+      "from": "m2",
+      "to": "m3"
+    },
+    {
+      "from": "m3",
+      "to": "m4"
+    },
+    {
+      "from": "m4",
+      "to": "m5"
+    }
+  ]
+}

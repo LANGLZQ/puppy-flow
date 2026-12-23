@@ -1,0 +1,57 @@
+{
+  "name": "示例-写问候文件",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "name": "主人",
+    "out_dir": "puppy-flow-demo"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "set_var",
+      "name": "拼问候语",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "var": "greeting",
+        "value": "汪！{{name}}，这是小狗自动化写的问候。"
+      }
+    },
+    {
+      "id": "n2",
+      "type": "file_write",
+      "name": "写文件",
+      "x": 300,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/greeting.txt",
+        "content": "{{greeting}}\n"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "log",
+      "name": "完成日志",
+      "x": 540,
+      "y": 80,
+      "config": {
+        "message": "已写好：{{greeting}}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    }
+  ]
+}

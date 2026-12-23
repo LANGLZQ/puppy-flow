@@ -1,0 +1,45 @@
+{
+  "name": "模板-工作日定时日报",
+  "version": 1,
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 9 * * 1-5",
+    "interval_seconds": 60
+  },
+  "variables": {
+    "out_dir": "puppy-flow-demo",
+    "done": "3",
+    "total": "5"
+  },
+  "nodes": [
+    {
+      "id": "d1",
+      "type": "expr",
+      "name": "算完成率",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "expression": "round(int(done) / int(total) * 100)",
+        "output_var": "percent"
+      }
+    },
+    {
+      "id": "d2",
+      "type": "file_write",
+      "name": "写日报",
+      "x": 320,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/daily.txt",
+        "content": "今日完成 {{done}}/{{total}}，完成率 {{percent}}%\n",
+        "append": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "d1",
+      "to": "d2"
+    }
+  ]
+}

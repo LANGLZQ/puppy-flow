@@ -1,0 +1,59 @@
+{
+  "name": "模板-JSON转CSV报表",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "out_dir": "puppy-flow-demo",
+    "data_json": "{\"items\": [{\"名称\": \"苹果\", \"数量\": 3}, {\"名称\": \"香蕉\", \"数量\": 5}]}"
+  },
+  "nodes": [
+    {
+      "id": "j1",
+      "type": "json",
+      "name": "解析JSON取items",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "mode": "parse",
+        "input_var": "data_json",
+        "path": "items",
+        "output_var": "rows"
+      }
+    },
+    {
+      "id": "j2",
+      "type": "csv_write",
+      "name": "写CSV",
+      "x": 320,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/report.csv",
+        "rows_var": "rows"
+      }
+    },
+    {
+      "id": "j3",
+      "type": "log",
+      "name": "完成",
+      "x": 560,
+      "y": 80,
+      "config": {
+        "message": "报表已写：{{out_dir}}/report.csv"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "j1",
+      "to": "j2"
+    },
+    {
+      "from": "j2",
+      "to": "j3"
+    }
+  ]
+}

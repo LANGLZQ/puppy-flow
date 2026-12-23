@@ -1,0 +1,62 @@
+{
+  "name": "模板-文本清洗汇总",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "out_dir": "puppy-flow-demo",
+    "raw": " 苹果, 香蕉 ,, 橙子 "
+  },
+  "nodes": [
+    {
+      "id": "t1",
+      "type": "text",
+      "name": "按逗号拆分去空",
+      "x": 60,
+      "y": 80,
+      "config": {
+        "op": "split",
+        "input_var": "raw",
+        "sep": ",",
+        "output_var": "fruits"
+      }
+    },
+    {
+      "id": "t2",
+      "type": "loop",
+      "name": "逐项加序号",
+      "x": 300,
+      "y": 80,
+      "config": {
+        "items_var": "fruits",
+        "template": "{{=index+1}}. {{item}}",
+        "output_var": "lines",
+        "output_text_var": "summary"
+      }
+    },
+    {
+      "id": "t3",
+      "type": "file_write",
+      "name": "写汇总",
+      "x": 540,
+      "y": 80,
+      "config": {
+        "path": "{{out_dir}}/summary.txt",
+        "content": "共 {{loop_count}} 项：\n{{summary}}\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "t1",
+      "to": "t2"
+    },
+    {
+      "from": "t2",
+      "to": "t3"
+    }
+  ]
+}

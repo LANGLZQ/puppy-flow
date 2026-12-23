@@ -1,0 +1,61 @@
+{
+  "name": "示例-条件分支",
+  "version": 1,
+  "trigger": {
+    "type": "manual",
+    "interval_seconds": 60,
+    "path": ""
+  },
+  "variables": {
+    "score": "85",
+    "out_dir": "puppy-flow-demo"
+  },
+  "nodes": [
+    {
+      "id": "c1",
+      "type": "condition",
+      "name": "分数>=60？",
+      "x": 60,
+      "y": 120,
+      "config": {
+        "left": "{{score}}",
+        "op": ">=",
+        "right": "60"
+      }
+    },
+    {
+      "id": "c2",
+      "type": "file_write",
+      "name": "及格",
+      "x": 320,
+      "y": 60,
+      "config": {
+        "path": "{{out_dir}}/result.txt",
+        "content": "及格：{{score}}\n"
+      }
+    },
+    {
+      "id": "c3",
+      "type": "file_write",
+      "name": "不及格",
+      "x": 320,
+      "y": 200,
+      "config": {
+        "path": "{{out_dir}}/result.txt",
+        "content": "不及格：{{score}}\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "c1",
+      "to": "c2",
+      "branch": "true"
+    },
+    {
+      "from": "c1",
+      "to": "c3",
+      "branch": "false"
+    }
+  ]
+}
