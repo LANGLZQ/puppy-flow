@@ -1,0 +1,6 @@
+[project]
+name = "puppy-flow"
+version = "1.3.0"
+description = "小狗自动化：拖拽连线工作流，触发器/节点/变量传递（无广告）"
+requires-python = ">=3.9"
+dependencies = []
